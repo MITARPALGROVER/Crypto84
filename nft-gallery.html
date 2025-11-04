@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRYPTO'84 - NFT Gallery (Blockchain)</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'VT323', monospace;
+        }
+
+        body {
+            background: #c8a882;
+            color: #1a1a1a;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(180deg, #555 0%, #2a2a2a 100%);
+            border: 5px solid #1a1a1a;
+            border-radius: 10px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.5);
+        }
+
+        h1 {
+            font-size: 48px;
+            color: #ffffff;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+
+        .blockchain-badge {
+            background: #00ff00;
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-size: 20px;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            background: linear-gradient(180deg, #ff8c42 0%, #e6752d 100%);
+            color: white;
+            font-size: 22px;
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 4px solid #333;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 4px 4px 8px rgba(0,0,0,0.5);
+            margin-bottom: 20px;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .status {
+            background: #f5e6d3;
+            border: 5px solid #444;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 8px 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 2px solid #999;
+            color: #1a1a1a;
+            font-size: 22px;
+        }
+
+        .status-item:last-child {
+            border-bottom: none;
+        }
+
+        .wallet-info {
+            background: rgba(0, 255, 0, 0.1);
+            border: 2px solid #00ff00;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+
+        .balance {
+            font-size: 32px;
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00;
+        }
+
+        .mint-section {
+            background: #f5e6d3;
+            border: 5px solid #444;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 8px 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: #1a1a1a;
+            font-weight: bold;
+        }
+
+        input[type="file"],
+        input[type="text"],
+        input[type="number"],
+        textarea {
+            width: 100%;
+            padding: 15px;
+            font-size: 20px;
+            font-family: 'VT323', monospace;
+            background: #ffffff;
+            border: 4px solid #333;
+            color: #1a1a1a;
+            border-radius: 8px;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 24px;
+            font-family: 'VT323', monospace;
+            background: linear-gradient(180deg, #ff8c42 0%, #e6752d 100%);
+            border: 4px solid #333;
+            color: white;
+            cursor: pointer;
+            border-radius: 8px;
+            box-shadow: 4px 4px 8px rgba(0,0,0,0.5);
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 6px 6px 12px rgba(0,0,0,0.6);
+        }
+
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .nft-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .nft-card {
+            background: linear-gradient(135deg, #fff9f0 0%, #f5e6d3 100%);
+            border: 5px solid #333;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: all 0.3s;
+            box-shadow: 8px 8px 20px rgba(0,0,0,0.4);
+        }
+
+        .nft-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 12px 12px 30px rgba(0,0,0,0.6);
+            border-color: #00ff00;
+        }
+
+        .nft-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-bottom: 4px solid #333;
+            background: #000;
+        }
+
+        .nft-info {
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .nft-title {
+            font-size: 28px;
+            color: #000;
+            margin-bottom: 10px;
+            font-weight: bold;
+            text-shadow: 1px 1px 0px rgba(0,255,0,0.3);
+        }
+
+        .nft-price {
+            font-size: 24px;
+            color: #000;
+            background: linear-gradient(135deg, #00ff00 0%, #00cc00 100%);
+            padding: 8px 12px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            display: inline-block;
+            border: 2px solid #000;
+        }
+
+        .nft-info p {
+            color: #333;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+
+        .nft-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nft-actions button {
+            flex: 1;
+            padding: 10px;
+            font-size: 18px;
+        }
+
+        .success {
+            color: #00ff00;
+            background: rgba(0, 255, 0, 0.1);
+            border: 2px solid #00ff00;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .error {
+            color: #ff0000;
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid #ff0000;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .loading {
+            color: #f09112;
+            font-size: 24px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .ai-analysis {
+            background: rgba(255, 0, 255, 0.1);
+            border: 2px solid #ff00ff;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+
+        .retro-score {
+            font-size: 32px;
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            width: auto;
+            max-height: 400px;
+            min-height: 200px;
+            border: 3px solid #00ffff;
+            margin: 10px auto;
+            border-radius: 8px;
+            display: block;
+            object-fit: contain;
+            background: #000;
+        }
+
+        /* Upload Area Styles */
+        .upload-area {
+            border: 4px dashed #444;
+            border-radius: 10px;
+            padding: 60px 30px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 20px;
+        }
+
+        .upload-area:hover {
+            border-color: #ff8c42;
+            background: rgba(255, 140, 66, 0.1);
+            transform: scale(1.02);
+        }
+
+        .upload-icon {
+            font-size: 64px;
+            margin-bottom: 15px;
+        }
+
+        .upload-text {
+            font-size: 28px;
+            color: #1a1a1a;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .upload-hint {
+            font-size: 20px;
+            color: #666;
+        }
+
+        /* Preview Box */
+        .preview-box {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            border: 4px solid #444;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        /* Retro Status Styles */
+        .retro-status {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            font-size: 24px;
+            font-weight: bold;
+            text-align: center;
+            border: 3px solid;
+        }
+
+        .retro-status.analyzing {
+            background: rgba(255, 255, 0, 0.1);
+            border-color: #ffff00;
+            color: #666;
+        }
+
+        .retro-status.approved {
+            background: rgba(0, 255, 0, 0.1);
+            border-color: #00ff00;
+            color: #00aa00;
+            animation: pulse 1s ease-in-out;
+        }
+
+        .retro-status.rejected {
+            background: rgba(255, 0, 0, 0.1);
+            border-color: #ff0000;
+            color: #cc0000;
+        }
+
+        .retro-status.error {
+            background: rgba(255, 100, 0, 0.1);
+            border-color: #ff6400;
+            color: #cc5000;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Mint Button States */
+        .mint-btn {
+            width: 100%;
+            padding: 20px 40px;
+            font-size: 28px;
+            margin-top: 20px;
+        }
+
+        .mint-btn:disabled {
+            background: linear-gradient(180deg, #999 0%, #666 100%);
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        .mint-btn:not(:disabled) {
+            background: linear-gradient(180deg, #00ff00 0%, #00cc00 100%);
+            color: #000;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 255, 0, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(0, 255, 0, 0.8); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a href="dashboard.html" class="back-btn">⬅ BACK TO DASHBOARD</a>
+        
+        <header>
+            <h1>🎮 CRYPTO'84 NFT GALLERY 🎮</h1>
+            <div class="blockchain-badge">LIVE BLOCKCHAIN - REAL ETH TRANSACTIONS</div>
+            <p style="font-size: 20px; margin-top: 15px; color: #ccc;">Contract: 0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0</p>
+        </header>
+
+        <div id="status" class="status">
+            <div class="status-item">
+                <span>🌐 Network:</span>
+                <span id="network">Not Connected</span>
+            </div>
+            <div class="status-item">
+                <span>👤 Wallet:</span>
+                <span id="wallet">Not Connected</span>
+            </div>
+            <div class="status-item">
+                <span>💰 Balance:</span>
+                <span id="balance" class="balance">0 ETH</span>
+            </div>
+            <div class="status-item">
+                <span>🎨 Total NFTs:</span>
+                <span id="totalNFTs">0</span>
+            </div>
+        </div>
+
+        <button id="connectBtn" onclick="connectWallet()">🔗 CONNECT METAMASK</button>
+
+        <div id="mintSection" class="mint-section" style="display: none;">
+            <h2 style="font-size: 36px; margin-bottom: 20px; color: #1a1a1a;">🎨 MINT NEW RETRO NFT</h2>
+            <p style="font-size: 20px; margin-bottom: 20px; color: #666;">Upload retro images and mint them as NFTs using your MetaMask balance!</p>
+
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">🎨</div>
+                <div class="upload-text">Click or Drag & Drop Image</div>
+                <div class="upload-hint">Only retro-style images accepted!</div>
+            </div>
+            <input type="file" id="nftImage" accept="image/*" style="display:none">
+
+            <div id="previewContainer" style="display: none; margin-top: 20px;">
+                <div class="preview-box">
+                    <img id="previewImage" class="preview-image" src="" alt="Preview">
+                    <div id="retroStatus" class="retro-status analyzing">
+                        🤖 Analyzing retro authenticity...
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>🏷️ NFT Title:</label>
+                <input type="text" id="nftTitle" class="form-input" placeholder="My Awesome Retro NFT">
+            </div>
+
+            <div class="form-group">
+                <label>📝 Description:</label>
+                <textarea id="nftDescription" class="form-textarea" placeholder="Describe your retro masterpiece..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>💵 Price (ETH):</label>
+                <input type="number" id="nftPrice" class="form-input" step="0.01" value="0.1" placeholder="0.1">
+            </div>
+
+            <button class="mint-btn" id="mintBtn" onclick="mintNFT()" disabled>🚫 NOT RETRO ENOUGH</button>
+            <div id="mintMessage"></div>
+        </div>
+
+        <div id="gallerySection" style="display: none;">
+            <h2 style="font-size: 36px; margin: 40px 0 20px 0; text-align: center; color: #1a1a1a;">🖼️ NFT MARKETPLACE</h2>
+            <p style="text-align: center; font-size: 22px; margin-bottom: 20px; color: #666;">Buy and sell retro NFTs using real ETH from your MetaMask wallet</p>
+            
+            <div style="text-align: center; margin-bottom: 30px;">
+                <button onclick="showMarketplace()" id="marketBtn" style="padding: 12px 30px; font-size: 18px; margin: 0 10px; background: #00ff00; border: 3px solid #000; cursor: pointer;">🛒 MARKETPLACE</button>
+                <button onclick="showMyNFTs()" id="myNFTsBtn" style="padding: 12px 30px; font-size: 18px; margin: 0 10px; background: #ff8800; border: 3px solid #000; cursor: pointer;">🎨 MY NFTs</button>
+            </div>
+            
+            <div id="nftGrid" class="nft-grid"></div>
+        </div>
+    </div>
+
+    <script src="./node_modules/ethers/dist/ethers.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.11.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.0"></script>
+    <script>
+        // Global variable to store uploaded image data
+        let uploadedImageBase64 = null;
+        
+        // Store images in localStorage with token ID
+        function saveImageToLocal(tokenId, imageData) {
+            try {
+                localStorage.setItem(`nft_image_${tokenId}`, imageData);
+                console.log(`💾 Saved image for NFT #${tokenId} to localStorage`);
+            } catch (e) {
+                console.warn('⚠️ Could not save image to localStorage:', e.message);
+            }
+        }
+        
+        function getImageFromLocal(tokenId) {
+            try {
+                const imageData = localStorage.getItem(`nft_image_${tokenId}`);
+                if (imageData) {
+                    console.log(`📂 Retrieved image for NFT #${tokenId} from localStorage`);
+                }
+                return imageData;
+            } catch (e) {
+                console.warn('⚠️ Could not retrieve image from localStorage:', e.message);
+                return null;
+            }
+        }
+
+        // Wait for all libraries to load
+        function waitForLibraries() {
+            return new Promise((resolve) => {
+                const checkLibraries = setInterval(() => {
+                    if (typeof ethers !== 'undefined' && typeof tf !== 'undefined') {
+                        clearInterval(checkLibraries);
+                        console.log('✅ All libraries loaded!');
+                        resolve(true);
+                    }
+                }, 100);
+                
+                // Timeout after 10 seconds
+                setTimeout(() => {
+                    clearInterval(checkLibraries);
+                    if (typeof ethers === 'undefined') {
+                        alert('❌ Failed to load ethers.js library!\n\nPlease check your internet connection and refresh the page.');
+                        resolve(false);
+                    }
+                }, 10000);
+            });
+        }
+
+        // CONTRACT ADDRESS - Deployed on Sepolia Testnet
+        const CONTRACT_ADDRESS = "0x4dDB851EE87Ee19D93982851B6A3a709BD1D6769";
+        const SEPOLIA_CHAIN_ID = 11155111; // Sepolia testnet chain ID
+        
+        const CONTRACT_ABI = [
+            {
+                "inputs": [
+                    {
+                        "internalType": "address",
+                        "name": "to",
+                        "type": "address"
+                    },
+                    {
+                        "internalType": "uint256",
+                        "name": "tokenId",
+                        "type": "uint256"
+                    }
+                ],
+                "name": "approve",
+                "outputs": [],
+                "stateMutability": "nonpayable",
+                "type": "function"
+            },
+            {
+                "inputs": [
+                    {
+                        "internalType": "uint256",
+                        "name": "tokenId",
+                        "type": "uint256"
+                    }
+                ],
+                "name": "buyNFT",
+                "outputs": [],
+                "stateMutability": "payable",
+                "type": "function"
+            },
+            {
+                "inputs": [
+                    {
+                        "internalType": "uint256",
+                        "name": "tokenId",
+                        "type": "uint256"
+                    }
+                ],
+                "name": "delistNFT",
+                "outputs": [],
+                "stateMutability": "nonpayable",
+                "type": "function"
+            },
+            {
+                "inputs": [
+                    {
+                        "internalType": "uint256",
+                        "name": "tokenId",
+                        "type": "uint256"
+                    },
+                    {
+                        "internalType": "uint256",
+                        "name": "price",
+                        "type": "uint256"
+                    }
+                ],
+                "name": "listNFT",
+                "outputs": [],
+                "stateMutability": "nonpayable",
+                "type": "function"
+            },
+            {
+                "inputs": [
+                    {
+                        "internalType": "string",
+                        "name": "tokenURI",
+                        "type": "string"
+                    },
+                    {
+                        "internalType": "uint256",
+                        "name": "price",
+                        "type": "uint256"
+                    }
+                ],
+                "name": "mintNFT",
+                "outputs": [
+                    {
+                        "internalType": "uint256",
+                        "name": "",
+                        "type": "uint256"
+                    }
+                ],
+                "stateMutability": "nonpayable",
+                "type": "function"
+            },
+            {
+                "inputs": [
+                    {
+                        "internalType": "address",
+                        "name": "owner",
+                        "type": "address"
+                    }
+                ],
+                "name": "balanceOf",
+                "outputs": [
+                    {
+                        "internalType": "uint256",
+                        "name": "",
+                        "type": "uint256"
+                    }
+                ],
+                "stateMutability": "view",
+                "type": "function"
+            },
+            {
+                "inputs": [
+                    {
+                        "internalType": "uint256",
+                        "name": "tokenId",
+                        "type": "uint256"
+                    }
+                ],
+                "name": "getApproved",
+                "outputs": [
+                    {
+                        "internalType": "address",
+                        "name": "",
+                        "type": "address"
+                    }
+                ],
+                "stateMutability": "view",
+                "type": "function"
+            },
+            {
+                "inputs": [
+                    {
+                        "internalType": "address",
+                        "name": "owner",
+                        "type": "address"
+                    }
+                ],
+                "name": "getNFTsByOwner",
+                "outputs": [
+                    {
+                        "internalType": "uint256[]",
+                        "name": "",
+                        "type": "uint256[]"
+                    }
+                ],
+                "stateMutability": "view",
+                "type": "function"
+            },
+            {
+                "inputs": [],
+                "name": "getNFTsForSale",
+                "outputs": [
+                    {
+                        "internalType": "uint256[]",
+                        "name": "",
+                        "type": "uint256[]"
+                    }
+                ],
+                "stateMutability": "view",
+                "type": "function"
+            },
+            {
+                "inputs": [],
+                "name": "getTotalSupply",
+                "outputs": [
+                    {
+                        "internalType": "uint256",
+                        "name": "",
+                        "type": "uint256"
+                    }
+                ],
+                "stateMutability": "view",
+                "type": "function"
+            },
+            {
+                "inputs": [
+                    {
+                        "internalType": "uint256",
+                        "name": "",
+                        "type": "uint256"
+                    }
+                ],
+                "name": "isForSale",
+                "outputs": [
+                    {
+                        "internalType": "bool",
+                        "name": "",
+                        "type": "bool"
+                    }
+                ],
+                "stateMutability": "view",
+                "type": "function"
+            },
+            {
+                "inputs": [],
+                "name": "name",
+                "outputs": [
+                    {
+                        "internalType": "string",
+                        "name": "",
+                        "type": "string"
+                    }
+                ],
+                "stateMutability": "view",
+                "type": "function"
+            },
+            {
+                "inputs": [],
+                "name": "owner",
+                "outputs": [
+                    {
+                        "internalType": "address",
+                        "name": "",
+                        "type": "address"
+                    }
+                ],
+                "stateMutability": "view",
+                "type": "function"
+            },
+            {
+                "inputs": [
+                    {
+                        "internalType": "uint256",
+                        "name": "tokenId",
+                        "type": "uint256"
+                    }
+                ],
+                "name": "ownerOf",
+                "outputs": [
+                    {
+                        "internalType": "address",
+                        "name": "",
+                        "type": "address"
+                    }
+                ],
+                "stateMutability": "view",
+                "type": "function"
+            },
+            {
+                "inputs": [],
+                "name": "symbol",
+                "outputs": [
+                    {
+                        "internalType": "string",
+                        "name": "",
+                        "type": "string"
+                    }
+                ],
+                "stateMutability": "view",
+                "type": "function"
+            },
+            {
+                "inputs": [
+                    {
+                        "internalType": "uint256",
+                        "name": "",
+                        "type": "uint256"
+                    }
+                ],
+                "name": "tokenPrices",
+                "outputs": [
+                    {
+                        "internalType": "uint256",
+                        "name": "",
+                        "type": "uint256"
+                    }
+                ],
+                "stateMutability": "view",
+                "type": "function"
+            },
+            {
+                "inputs": [
+                    {
+                        "internalType": "uint256",
+                        "name": "tokenId",
+                        "type": "uint256"
+                    }
+                ],
+                "name": "tokenURI",
+                "outputs": [
+                    {
+                        "internalType": "string",
+                        "name": "",
+                        "type": "string"
+                    }
+                ],
+                "stateMutability": "view",
+                "type": "function"
+            }
+        ];
+
+        let provider, signer, contract, userAddress;
+        let mobilenetModel = null;
+        let isMetaMaskReady = false;
+        let librariesReady = false;
+
+        // Wait for MetaMask to be ready
+        function waitForMetaMask() {
+            return new Promise((resolve) => {
+                if (typeof window.ethereum !== 'undefined') {
+                    isMetaMaskReady = true;
+                    resolve(true);
+                } else {
+                    let attempts = 0;
+                    const interval = setInterval(() => {
+                        attempts++;
+                        if (typeof window.ethereum !== 'undefined') {
+                            isMetaMaskReady = true;
+                            clearInterval(interval);
+                            resolve(true);
+                        } else if (attempts > 20) { // Wait up to 2 seconds
+                            clearInterval(interval);
+                            resolve(false);
+                        }
+                    }, 100);
+                }
+            });
+        }
+
+        // Load AI model on page load
+        async function loadAIModel() {
+            try {
+                console.log('Loading AI model...');
+                mobilenetModel = await mobilenet.load();
+                console.log('✅ AI Model loaded successfully!');
+            } catch (error) {
+                console.error('Error loading AI model:', error);
+            }
+        }
+
+        // Call this when page loads
+        loadAIModel();
+
+        // Check MetaMask on page load
+        window.addEventListener('load', async () => {
+            // First wait for libraries to load
+            document.getElementById('connectBtn').textContent = '⏳ Loading...';
+            const loaded = await waitForLibraries();
+            
+            if (!loaded) {
+                document.getElementById('connectBtn').textContent = '❌ FAILED TO LOAD - REFRESH PAGE';
+                return;
+            }
+            
+            librariesReady = true;
+            
+            // Then wait for MetaMask to inject
+            const hasMetaMask = await waitForMetaMask();
+            
+            if (hasMetaMask) {
+                console.log('✅ MetaMask detected!');
+                document.getElementById('connectBtn').textContent = '🔗 CONNECT METAMASK';
+                document.getElementById('connectBtn').onclick = connectWallet;
+                document.getElementById('connectBtn').style.opacity = '1';
+            } else {
+                console.log('❌ MetaMask not detected');
+                document.getElementById('connectBtn').textContent = '❌ METAMASK NOT FOUND - CLICK TO INSTALL';
+                document.getElementById('connectBtn').onclick = () => {
+                    alert('🦊 MetaMask not detected!\n\nPlease:\n1. Install MetaMask extension\n2. Refresh this page\n3. Try again');
+                    window.open('https://metamask.io/download/', '_blank');
+                };
+                document.getElementById('connectBtn').style.background = 'linear-gradient(135deg, #ff0000, #ff6600)';
+            }
+        });
+
+        // Analyze if image has retro characteristics (PROPER ALGORITHM)
+        async function analyzeImage() {
+            const fileInput = document.getElementById('nftImage');
+            const file = fileInput.files[0];
+            const previewContainer = document.getElementById('previewContainer');
+            const previewImage = document.getElementById('previewImage');
+            const retroStatus = document.getElementById('retroStatus');
+            const mintBtn = document.getElementById('mintBtn');
+
+            if (!file) return;
+
+            // Show preview container
+            previewContainer.style.display = 'block';
+
+            const reader = new FileReader();
+            reader.onload = async function(e) {
+                console.log('Image loaded, data URL length:', e.target.result.length);
+                
+                // Store the base64 image data globally
+                uploadedImageBase64 = e.target.result;
+                
+                previewImage.src = e.target.result;
+                console.log('Preview image src set');
+                retroStatus.className = 'retro-status analyzing';
+                retroStatus.textContent = '🤖 Analyzing retro authenticity...';
+                mintBtn.disabled = true;
+                mintBtn.textContent = '⏳ ANALYZING...';
+
+                // Wait for image to load
+                previewImage.onload = async function() {
+                    console.log('Preview image rendered, size:', previewImage.width, 'x', previewImage.height);
+                    try {
+                        let retroScore = 0;
+                        
+                        // Analyze image colors
+                        const canvas = document.createElement('canvas');
+                        const ctx = canvas.getContext('2d');
+                        const img = previewImage;
+                        
+                        // Resize for faster analysis
+                        const maxSize = 150;
+                        const scale = Math.min(maxSize / img.width, maxSize / img.height);
+                        canvas.width = img.width * scale;
+                        canvas.height = img.height * scale;
+                        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                        
+                        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+                        const pixels = imageData.data;
+                        
+                        let counts = {
+                            pink: 0,      // Hot pink/magenta
+                            cyan: 0,      // Cyan/aqua
+                            purple: 0,    // Purple/violet
+                            orange: 0,    // Orange/amber
+                            green: 0,     // Green/lime
+                            blue: 0,      // Blue
+                            yellow: 0,    // Yellow
+                            vibrant: 0,   // Saturated
+                            dark: 0,      // Dark
+                            beige: 0      // Retro beige
+                        };
+                        
+                        let total = pixels.length / 4;
+                        
+                        for (let i = 0; i < pixels.length; i += 4) {
+                            const r = pixels[i];
+                            const g = pixels[i + 1];
+                            const b = pixels[i + 2];
+                            
+                            const max = Math.max(r, g, b);
+                            const min = Math.min(r, g, b);
+                            const brightness = (r + g + b) / 3;
+                            
+                            // Pink/Magenta
+                            if (r > 140 && b > 90 && g < r * 0.7) counts.pink++;
+                            
+                            // Cyan
+                            if (g > 90 && b > 90 && r < g * 0.6) counts.cyan++;
+                            
+                            // Purple
+                            if (r > 70 && b > 90 && b > g && g < b * 0.8) counts.purple++;
+                            
+                            // Orange
+                            if (r > 140 && g > 70 && g < r * 0.85 && b < 90) counts.orange++;
+                            
+                            // Green
+                            if (g > 90 && g > r * 1.15 && g > b * 1.15) counts.green++;
+                            
+                            // Blue
+                            if (b > 130 && b > r * 1.2 && b > g * 1.1) counts.blue++;
+                            
+                            // Yellow
+                            if (r > 180 && g > 180 && b < 120) counts.yellow++;
+                            
+                            // Vibrant
+                            if (max > 90 && (max - min) > 45) counts.vibrant++;
+                            
+                            // Dark
+                            if (brightness < 65) counts.dark++;
+                            
+                            // Beige (Windows 95)
+                            if (r > 180 && r < 245 && g > 160 && g < 225 && b > 115 && b < 185) counts.beige++;
+                        }
+                        
+                        // Convert to percentages
+                        const pct = {};
+                        for (let key in counts) {
+                            pct[key] = (counts[key] / total) * 100;
+                        }
+                        
+                        // SIMPLE SCORING
+                        if (pct.pink > 2.5) retroScore += 45;
+                        if (pct.cyan > 2.5) retroScore += 45;
+                        if (pct.purple > 4) retroScore += 40;
+                        if (pct.orange > 4) retroScore += 40;
+                        if (pct.green > 2.5) retroScore += 45;
+                        if (pct.blue > 4) retroScore += 35;
+                        if (pct.yellow > 3) retroScore += 30;
+                        if (pct.beige > 18) retroScore += 35;
+                        
+                        // Vibrant on dark = extra retro
+                        if (pct.vibrant > 12 && pct.dark > 25) retroScore += 30;
+                        
+                        // Just vibrant = retro
+                        if (pct.vibrant > 20) retroScore += 25;
+                        
+                        // Multiple retro colors = VERY retro
+                        let retroColors = 0;
+                        if (pct.pink > 2) retroColors++;
+                        if (pct.cyan > 2) retroColors++;
+                        if (pct.purple > 3) retroColors++;
+                        if (pct.orange > 3) retroColors++;
+                        if (pct.green > 2) retroColors++;
+                        
+                        if (retroColors >= 3) retroScore += 35;
+                        else if (retroColors >= 2) retroScore += 25;
+                        
+                        // Cap score
+                        retroScore = Math.max(0, Math.min(100, retroScore));
+                        
+                        // LOWERED threshold to 30%
+                        if (retroScore >= 30) {
+                            retroStatus.className = 'retro-status approved';
+                            retroStatus.innerHTML = `✅ RETRO IMAGE DETECTED! Retro Score: ${Math.round(retroScore)}%`;
+                            mintBtn.disabled = false;
+                            mintBtn.textContent = '✨ MINT RETRO NFT';
+                        } else {
+                            retroStatus.className = 'retro-status rejected';
+                            retroStatus.innerHTML = `⚠️ NOT RETRO ENOUGH! Retro Score: ${Math.round(retroScore)}%<br><small>Try images with vibrant neon colors, retro UI elements, or 80s/90s aesthetics!</small>`;
+                            mintBtn.disabled = true;
+                            mintBtn.textContent = '🚫 NOT RETRO ENOUGH';
+                        }
+
+                    } catch (error) {
+                        console.error('Analysis error:', error);
+                        retroStatus.className = 'retro-status error';
+                        retroStatus.textContent = 'Error analyzing image: ' + error.message;
+                        mintBtn.disabled = true;
+                        mintBtn.textContent = '🚫 ANALYSIS ERROR';
+                    }
+                };
+            };
+            reader.readAsDataURL(file);
+        }
+
+
+
+        async function connectWallet() {
+            try {
+                // Wait for libraries to load first
+                if (!librariesReady) {
+                    document.getElementById('connectBtn').textContent = '⏳ Loading libraries...';
+                    const loaded = await waitForLibraries();
+                    if (!loaded) {
+                        return;
+                    }
+                    librariesReady = true;
+                }
+
+                // Double-check MetaMask is ready
+                if (!isMetaMaskReady) {
+                    const hasMetaMask = await waitForMetaMask();
+                    if (!hasMetaMask) {
+                        alert('🦊 MetaMask not detected!\n\nPlease:\n1. Install MetaMask extension\n2. Refresh this page\n3. Try again');
+                        window.open('https://metamask.io/download/', '_blank');
+                        return;
+                    }
+                }
+
+                // Request account access using the same method as index.html
+                const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                
+                if (!accounts || accounts.length === 0) {
+                    alert('❌ No accounts found. Please unlock MetaMask.');
+                    return;
+                }
+
+                provider = new ethers.BrowserProvider(window.ethereum);
+                signer = await provider.getSigner();
+                userAddress = await signer.getAddress();
+                
+                // Check if user is on Sepolia network
+                const network = await provider.getNetwork();
+                if (network.chainId !== BigInt(SEPOLIA_CHAIN_ID)) {
+                    const switchNetwork = confirm(
+                        '⚠️ Wrong Network!\n\n' +
+                        'You are not connected to Sepolia Testnet.\n\n' +
+                        'Click OK to switch to Sepolia network.\n' +
+                        'Click Cancel to stay on current network (features may not work).'
+                    );
+                    
+                    if (switchNetwork) {
+                        try {
+                            await window.ethereum.request({
+                                method: 'wallet_switchEthereumChain',
+                                params: [{ chainId: '0xaa36a7' }], // Sepolia chainId in hex
+                            });
+                            // Reload after network switch
+                            location.reload();
+                            return;
+                        } catch (switchError) {
+                            // This error code indicates that the chain has not been added to MetaMask
+                            if (switchError.code === 4902) {
+                                try {
+                                    await window.ethereum.request({
+                                        method: 'wallet_addEthereumChain',
+                                        params: [{
+                                            chainId: '0xaa36a7',
+                                            chainName: 'Sepolia Testnet',
+                                            nativeCurrency: {
+                                                name: 'Sepolia ETH',
+                                                symbol: 'ETH',
+                                                decimals: 18
+                                            },
+                                            rpcUrls: ['https://sepolia.infura.io/v3/'],
+                                            blockExplorerUrls: ['https://sepolia.etherscan.io/']
+                                        }],
+                                    });
+                                    location.reload();
+                                    return;
+                                } catch (addError) {
+                                    alert('❌ Failed to add Sepolia network: ' + addError.message);
+                                    return;
+                                }
+                            }
+                            alert('❌ Failed to switch network: ' + switchError.message);
+                            return;
+                        }
+                    }
+                }
+                
+                contract = new ethers.Contract(CONTRACT_ADDRESS, CONTRACT_ABI, signer);
+
+                await updateWalletInfo();
+
+                document.getElementById('connectBtn').style.display = 'none';
+                document.getElementById('mintSection').style.display = 'block';
+                document.getElementById('gallerySection').style.display = 'block';
+
+                loadNFTs();
+
+                // Listen for account changes
+                window.ethereum.on('accountsChanged', async (accounts) => {
+                    if (accounts.length > 0) {
+                        location.reload();
+                    }
+                });
+
+                // Listen for balance changes
+                provider.on('block', async () => {
+                    await updateWalletInfo();
+                });
+
+            } catch (error) {
+                console.error('Connection error:', error);
+                if (error.code === 4001) {
+                    alert('❌ You rejected the connection request.\n\nPlease try again and approve the connection to use the NFT gallery.');
+                } else {
+                    alert('❌ Error connecting to MetaMask:\n\n' + error.message);
+                }
+            }
+        }
+
+        // Update wallet balance and info
+        async function updateWalletInfo() {
+            try {
+                const network = await provider.getNetwork();
+                const balance = await provider.getBalance(userAddress);
+                
+                // Try to get total supply, but don't fail if contract isn't deployed
+                let totalSupply = 0;
+                try {
+                    const supply = await contract.getTotalSupply();
+                    totalSupply = Number(supply);
+                } catch (contractError) {
+                    console.warn('Contract not deployed yet or getTotalSupply failed:', contractError.message);
+                }
+
+                document.getElementById('network').textContent = network.chainId === 31337n ? 'Localhost (Hardhat) ✅' : `Chain ID: ${network.chainId}`;
+                document.getElementById('wallet').textContent = userAddress.substring(0, 10) + '...' + userAddress.substring(38);
+                document.getElementById('balance').textContent = parseFloat(ethers.formatEther(balance)).toFixed(4) + ' ETH';
+                document.getElementById('totalNFTs').textContent = totalSupply.toString();
+            } catch (error) {
+                console.error('Error updating wallet info:', error);
+            }
+        }
+
+        async function mintNFT() {
+            const image = document.getElementById('nftImage').files[0];
+            const title = document.getElementById('nftTitle').value;
+            const description = document.getElementById('nftDescription').value;
+            const price = document.getElementById('nftPrice').value;
+
+            if (!image || !title || !price) {
+                alert('Please fill all fields!');
+                return;
+            }
+
+            // Check if AI analysis was done and approved
+            const retroStatus = document.getElementById('retroStatus');
+            const retroApproved = retroStatus && retroStatus.classList.contains('approved');
+            if (!retroApproved) {
+                if (confirm('⚠️ Warning: This image may not be retro enough!\n\nAI Detection suggests this image lacks retro characteristics.\n\nDo you want to mint it anyway?')) {
+                    // User confirmed, proceed
+                } else {
+                    return; // User cancelled
+                }
+            }
+
+            const messageDiv = document.getElementById('mintMessage');
+            messageDiv.className = 'loading';
+            messageDiv.textContent = '⏳ Checking your MetaMask balance...';
+
+            try {
+                // Check if user has enough balance for gas
+                const balance = await provider.getBalance(userAddress);
+                const balanceInEth = parseFloat(ethers.formatEther(balance));
+                
+                if (balanceInEth < 0.01) {
+                    messageDiv.className = 'error';
+                    messageDiv.textContent = `❌ Insufficient balance! You have ${balanceInEth.toFixed(4)} ETH. Need at least 0.01 ETH for gas fees.`;
+                    return;
+                }
+
+                messageDiv.textContent = `⏳ Creating NFT metadata...`;
+
+                try {
+                    // Create metadata WITHOUT embedding the full image (to avoid transaction size limits)
+                    // Store only a hash/reference to the image
+                    const imageHash = uploadedImageBase64 ? uploadedImageBase64.substring(0, 100) + '...' : '';
+                    
+                    const metadata = {
+                        name: title,
+                        description: description,
+                        imageHash: imageHash,  // Just a reference, not the full image
+                        attributes: [
+                            { trait_type: "Style", value: "Retro Crypto 84" },
+                            { trait_type: "Minted On", value: "Sepolia" },
+                            { trait_type: "Price", value: `${price} ETH` }
+                        ]
+                    };
+                    
+                    console.log('📦 Metadata created (without full image), size:', JSON.stringify(metadata).length, 'bytes');
+                    
+                    const tokenURI = 'data:application/json;base64,' + btoa(JSON.stringify(metadata));
+                    const priceInWei = ethers.parseEther(price);
+
+                    messageDiv.textContent = '⏳ Sending transaction to blockchain...';
+                    
+                    // Call mintNFT (no ETH needed, just gas fees)
+                    const tx = await contract.mintNFT(tokenURI, priceInWei);
+                    
+                    messageDiv.textContent = '⏳ Transaction submitted! Waiting for confirmation...';
+                    console.log('Transaction hash:', tx.hash);
+                    
+                    const receipt = await tx.wait();
+                    console.log('Transaction confirmed!', receipt);
+                    
+                    // Get the token ID from the transaction events
+                    const totalSupply = await contract.getTotalSupply();
+                    const newTokenId = Number(totalSupply);
+                    console.log('New token ID:', newTokenId);
+                    
+                    // Save the image to localStorage with the token ID
+                    if (uploadedImageBase64) {
+                        saveImageToLocal(newTokenId, uploadedImageBase64);
+                    }
+                    
+                    messageDiv.className = 'success';
+                    messageDiv.textContent = `✅ NFT Minted Successfully on Sepolia!\n\n"${title}"\n${description}\n\nToken ID: #${newTokenId}\nTransaction: ${tx.hash.substring(0, 10)}...\n\nView on Etherscan: https://sepolia.etherscan.io/tx/${tx.hash}`;
+                    
+                    // Clear the uploaded image data
+                    uploadedImageBase64 = null;
+                    
+                    // Update balance display
+                    await updateWalletInfo();
+                    
+                    // Clear form
+                    document.getElementById('nftImage').value = '';
+                    document.getElementById('nftTitle').value = '';
+                    document.getElementById('nftDescription').value = '';
+                    document.getElementById('nftPrice').value = '0.1';
+                    
+                    // Hide preview
+                    document.getElementById('previewContainer').style.display = 'none';
+                    
+                    // Reload NFTs
+                    setTimeout(() => {
+                        loadNFTs();
+                        messageDiv.textContent = '';
+                        messageDiv.className = '';
+                    }, 3000);
+
+                } catch (mintError) {
+                    console.error('Minting error:', mintError);
+                    messageDiv.className = 'error';
+                    
+                    if (mintError.code === 'ACTION_REJECTED') {
+                        messageDiv.textContent = '❌ Transaction cancelled by user.';
+                    } else if (mintError.message.includes('insufficient funds')) {
+                        messageDiv.textContent = '❌ Insufficient funds for gas fees. Get more Sepolia ETH from https://sepoliafaucet.com/';
+                    } else if (mintError.message.includes('Failed to upload')) {
+                        messageDiv.textContent = `❌ IPFS upload failed: ${mintError.message}`;
+                    } else if (mintError.reason) {
+                        messageDiv.textContent = `❌ Contract error: ${mintError.reason}`;
+                    } else {
+                        messageDiv.textContent = `❌ Minting failed: ${mintError.message}`;
+                    }
+                }
+            } catch (error) {
+                console.error('Mint error:', error);
+                messageDiv.className = 'error';
+                messageDiv.textContent = '❌ Error: ' + error.message;
+            }
+        }
+
+        async function loadNFTs() {
+            try {
+                const forSale = await contract.getNFTsForSale();
+                const grid = document.getElementById('nftGrid');
+                grid.innerHTML = '';
+
+                if (forSale.length === 0) {
+                    grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; font-size: 24px;">No NFTs for sale yet. Mint the first one!</p>';
+                    return;
+                }
+
+                for (let tokenId of forSale) {
+                    const uri = await contract.tokenURI(tokenId);
+                    const owner = await contract.ownerOf(tokenId);
+                    const price = await contract.tokenPrices(tokenId);
+
+                    let metadata;
+                    if (uri.startsWith('data:application/json')) {
+                        // Base64 format
+                        const json = atob(uri.split(',')[1]);
+                        metadata = JSON.parse(json);
+                        console.log(`NFT #${tokenId} metadata:`, metadata);
+                    } else if (uri.startsWith('ipfs://')) {
+                        // IPFS format - fetch from gateway
+                        const ipfsHash = uri.replace('ipfs://', '');
+                        const metadataUrl = `https://nftstorage.link/ipfs/${ipfsHash}`;
+                        const response = await fetch(metadataUrl);
+                        metadata = await response.json();
+                    }
+
+                    // Get image URL - try localStorage first, then metadata, then placeholder
+                    let imageUrl = getImageFromLocal(tokenId); // Try localStorage first
+                    
+                    if (!imageUrl) {
+                        // If not in localStorage, check metadata
+                        imageUrl = metadata.image || 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjUwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0iIzEwMGExMCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iVlQzMjMiIGZvbnQtc2l6ZT0iNDgiIGZpbGw9IiMwMGZmMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPkNSWVBUTzg0PC90ZXh0Pjwvc3ZnPg==';
+                    }
+                    
+                    // Convert IPFS image URL to gateway URL if needed
+                    if (imageUrl && imageUrl.startsWith('ipfs://')) {
+                        const imageHash = imageUrl.replace('ipfs://', '');
+                        imageUrl = `https://nftstorage.link/ipfs/${imageHash}`;
+                    }
+                    
+                    console.log(`NFT #${tokenId} image source:`, imageUrl ? (imageUrl.startsWith('data:image') ? 'localStorage/base64' : 'metadata') : 'placeholder');
+
+                    const card = document.createElement('div');
+                    card.className = 'nft-card';
+                    
+                    const isOwner = owner.toLowerCase() === userAddress.toLowerCase();
+                    
+                    card.innerHTML = `
+                        <img src="${imageUrl}" alt="${metadata.name}" class="nft-image" style="background: linear-gradient(135deg, #100a10 0%, #1a0a1a 100%);">
+                        <div class="nft-info">
+                            <div class="nft-title">🎨 ${metadata.name}</div>
+                            <div class="nft-price">💰 ${ethers.formatEther(price)} ETH</div>
+                            <p style="margin-bottom: 15px;">${metadata.description}</p>
+                            <div class="nft-actions" style="display: flex; flex-direction: column; gap: 8px;">
+                                ${!isOwner ? 
+                                    `<button onclick="buyNFT(${tokenId})" style="width: 100%; padding: 12px; font-size: 16px;">🛒 BUY NOW</button>` : 
+                                    `<button disabled style="background: #00ff00; width: 100%; padding: 12px; font-size: 14px;">✅ YOU OWN THIS</button>
+                                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                                         <button onclick="sellNFT(${tokenId})" style="padding: 10px 6px; font-size: 13px; background: #ff8800;">💵 PRICE</button>
+                                         <button onclick="delistNFT(${tokenId})" style="padding: 10px 6px; font-size: 13px; background: #ff6600;">🔒 DELIST</button>
+                                     </div>
+                                     <button onclick="deleteImageFromLocal(${tokenId})" style="width: 100%; padding: 10px; font-size: 13px; background: #ff0066;">🗑️ DELETE IMAGE</button>`}
+                            </div>
+                            <p style="margin-top: 10px; font-size: 14px; opacity: 0.7;">Token ID: #${tokenId}</p>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                }
+            } catch (error) {
+                console.error('Load error:', error);
+            }
+        }
+
+        async function buyNFT(tokenId) {
+            try {
+                const price = await contract.tokenPrices(tokenId);
+                const priceInEth = parseFloat(ethers.formatEther(price));
+                const balance = await provider.getBalance(userAddress);
+                const balanceInEth = parseFloat(ethers.formatEther(balance));
+
+                // Check if user has enough balance
+                if (balanceInEth < priceInEth + 0.01) {
+                    alert(`❌ Insufficient Balance!\n\nNFT Price: ${priceInEth} ETH\nYour Balance: ${balanceInEth.toFixed(4)} ETH\nNeeded: ${(priceInEth + 0.01).toFixed(4)} ETH (including gas)\n\nYou need ${((priceInEth + 0.01) - balanceInEth).toFixed(4)} more ETH!`);
+                    return;
+                }
+
+                if (!confirm(`💰 Purchase NFT #${tokenId}?\n\nPrice: ${priceInEth} ETH\nYour Balance: ${balanceInEth.toFixed(4)} ETH\nBalance After: ~${(balanceInEth - priceInEth - 0.001).toFixed(4)} ETH\n\nProceed with purchase?`)) {
+                    return;
+                }
+
+                const tx = await contract.buyNFT(tokenId, { value: price });
+                alert('⏳ Purchasing NFT from your MetaMask balance...\nWaiting for confirmation...');
+                
+                const receipt = await tx.wait();
+                
+                // Update balance
+                await updateWalletInfo();
+                
+                const newBalance = await provider.getBalance(userAddress);
+                const newBalanceInEth = parseFloat(ethers.formatEther(newBalance));
+                
+                alert(`✅ NFT Purchased Successfully!\n\n💰 Amount Spent: ${priceInEth} ETH\n💵 New Balance: ${newBalanceInEth.toFixed(4)} ETH\n🎨 You now own NFT #${tokenId}!`);
+                
+                loadNFTs();
+            } catch (error) {
+                console.error('Buy error:', error);
+                if (error.code === 'INSUFFICIENT_FUNDS') {
+                    alert('❌ Insufficient funds in your MetaMask wallet!');
+                } else {
+                    alert('❌ Error: ' + error.message);
+                }
+            }
+        }
+
+        async function sellNFT(tokenId) {
+            try {
+                const currentPrice = await contract.tokenPrices(tokenId);
+                const currentPriceInEth = ethers.formatEther(currentPrice);
+                
+                const newPrice = prompt(`💵 Set New Price for NFT #${tokenId}\n\nCurrent Price: ${currentPriceInEth} ETH\n\nEnter new price in ETH:`, currentPriceInEth);
+                
+                if (!newPrice || parseFloat(newPrice) <= 0) {
+                    alert('❌ Invalid price!');
+                    return;
+                }
+
+                const priceInWei = ethers.parseEther(newPrice);
+                const tx = await contract.listNFT(tokenId, priceInWei);
+                alert('⏳ Updating NFT price...');
+                
+                await tx.wait();
+                
+                alert(`✅ Price Updated!\n\nNFT #${tokenId} is now listed for ${newPrice} ETH`);
+                
+                loadNFTs();
+            } catch (error) {
+                console.error('Sell error:', error);
+                alert('❌ Error: ' + error.message);
+            }
+        }
+
+        async function delistNFT(tokenId) {
+            try {
+                if (!confirm(`🔒 Delist NFT #${tokenId} from marketplace?\n\nThis will remove it from sale but you'll still own it.`)) {
+                    return;
+                }
+
+                const tx = await contract.delistNFT(tokenId);
+                alert('⏳ Delisting NFT from marketplace...');
+                
+                await tx.wait();
+                
+                alert(`✅ NFT Delisted!\n\nNFT #${tokenId} is no longer for sale.`);
+                
+                loadNFTs();
+            } catch (error) {
+                console.error('Delist error:', error);
+                alert('❌ Error: ' + error.message);
+            }
+        }
+
+        async function listForSale(tokenId) {
+            try {
+                const price = prompt(`💰 List NFT #${tokenId} for Sale\n\nEnter price in ETH:`, '0.1');
+                
+                if (!price || parseFloat(price) <= 0) {
+                    alert('❌ Invalid price!');
+                    return;
+                }
+
+                const priceInWei = ethers.parseEther(price);
+                const tx = await contract.listNFT(tokenId, priceInWei);
+                alert('⏳ Listing NFT for sale...');
+                
+                await tx.wait();
+                
+                alert(`✅ NFT Listed!\n\nNFT #${tokenId} is now for sale at ${price} ETH`);
+                
+                loadNFTs();
+            } catch (error) {
+                console.error('List error:', error);
+                alert('❌ Error: ' + error.message);
+            }
+        }
+
+        async function deleteImageFromLocal(tokenId) {
+            try {
+                if (!confirm(`🗑️ Delete image for NFT #${tokenId} from browser storage?\n\nThis only removes the image locally. The NFT still exists on blockchain.`)) {
+                    return;
+                }
+
+                const key = `nft_image_${tokenId}`;
+                console.log(`🗑️ Attempting to delete: ${key}`);
+                console.log(`📦 Before delete, exists:`, localStorage.getItem(key) !== null);
+                
+                localStorage.removeItem(key);
+                
+                console.log(`📦 After delete, exists:`, localStorage.getItem(key) !== null);
+                
+                alert(`✅ Image deleted from local storage!\n\nNFT #${tokenId} will now show the placeholder.`);
+                
+                // Reload current view
+                const marketBtn = document.getElementById('marketBtn');
+                const isMarketView = marketBtn && (marketBtn.style.background === '#00ff00' || marketBtn.style.background === 'rgb(0, 255, 0)');
+                
+                if (isMarketView) {
+                    await loadNFTs();
+                } else {
+                    await showMyNFTs();
+                }
+            } catch (error) {
+                console.error('Delete error:', error);
+                alert('❌ Error: ' + error.message);
+            }
+        }
+
+        function showMarketplace() {
+            document.getElementById('marketBtn').style.background = '#00ff00';
+            document.getElementById('myNFTsBtn').style.background = '#ff8800';
+            loadNFTs();
+        }
+
+        async function showMyNFTs() {
+            document.getElementById('marketBtn').style.background = '#ff8800';
+            document.getElementById('myNFTsBtn').style.background = '#00ff00';
+            
+            try {
+                const myNFTs = await contract.getNFTsByOwner(userAddress);
+                const grid = document.getElementById('nftGrid');
+                grid.innerHTML = '';
+
+                if (myNFTs.length === 0) {
+                    grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; font-size: 24px;">You don\'t own any NFTs yet. Mint your first one!</p>';
+                    return;
+                }
+
+                for (let tokenId of myNFTs) {
+                    const uri = await contract.tokenURI(tokenId);
+                    const isListed = await contract.isForSale(tokenId);
+                    const price = isListed ? await contract.tokenPrices(tokenId) : ethers.parseEther('0');
+
+                    let metadata;
+                    if (uri.startsWith('data:application/json')) {
+                        const json = atob(uri.split(',')[1]);
+                        metadata = JSON.parse(json);
+                    } else if (uri.startsWith('ipfs://')) {
+                        const ipfsHash = uri.replace('ipfs://', '');
+                        const metadataUrl = `https://nftstorage.link/ipfs/${ipfsHash}`;
+                        const response = await fetch(metadataUrl);
+                        metadata = await response.json();
+                    }
+
+                    let imageUrl = getImageFromLocal(tokenId);
+                    if (!imageUrl) {
+                        imageUrl = metadata.image || 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTAwIiBoZWlnaHQ9IjUwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0iIzEwMGExMCIvPjx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iVlQzMjMiIGZvbnQtc2l6ZT0iNDgiIGZpbGw9IiMwMGZmMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGRvbWluYW50LWJhc2VsaW5lPSJtaWRkbGUiPkNSWVBUTzg0PC90ZXh0Pjwvc3ZnPg==';
+                    }
+                    
+                    if (imageUrl && imageUrl.startsWith('ipfs://')) {
+                        const imageHash = imageUrl.replace('ipfs://', '');
+                        imageUrl = `https://nftstorage.link/ipfs/${imageHash}`;
+                    }
+
+                    const card = document.createElement('div');
+                    card.className = 'nft-card';
+                    
+                    card.innerHTML = `
+                        <img src="${imageUrl}" alt="${metadata.name}" class="nft-image" style="background: linear-gradient(135deg, #100a10 0%, #1a0a1a 100%);">
+                        <div class="nft-info">
+                            <div class="nft-title">🎨 ${metadata.name}</div>
+                            ${isListed ? 
+                                `<div class="nft-price" style="background: #00ff00; color: #000;">📢 LISTED - ${ethers.formatEther(price)} ETH</div>` : 
+                                `<div class="nft-price" style="background: #666;">🔒 NOT LISTED</div>`}
+                            <p style="margin-bottom: 15px;">${metadata.description}</p>
+                            <div class="nft-actions" style="display: flex; flex-direction: column; gap: 8px;">
+                                ${isListed ? 
+                                    `<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px;">
+                                         <button onclick="sellNFT(${tokenId})" style="padding: 10px 6px; font-size: 13px; background: #ff8800;">💵 PRICE</button>
+                                         <button onclick="delistNFT(${tokenId})" style="padding: 10px 6px; font-size: 13px; background: #ff6600;">🔒 DELIST</button>
+                                     </div>` : 
+                                    `<button onclick="listForSale(${tokenId})" style="width: 100%; padding: 12px; font-size: 14px; background: #00ff00;">📢 LIST FOR SALE</button>`}
+                                <button onclick="deleteImageFromLocal(${tokenId})" style="width: 100%; padding: 10px; font-size: 13px; background: #ff0066;">🗑️ DELETE IMAGE</button>
+                            </div>
+                            <p style="margin-top: 10px; font-size: 14px; opacity: 0.7;">Token ID: #${tokenId}</p>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                }
+            } catch (error) {
+                console.error('Load My NFTs error:', error);
+            }
+        }
+
+        // UI wiring for upload area (click, drag & drop) and file input
+        (function setupUploadArea() {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('nftImage');
+
+            if (!uploadArea || !fileInput) return;
+
+            // Click opens file chooser
+            uploadArea.addEventListener('click', () => fileInput.click());
+
+            // File selected
+            fileInput.addEventListener('change', () => {
+                analyzeImage();
+            });
+
+            // Drag and drop
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.style.opacity = '0.8';
+            });
+            uploadArea.addEventListener('dragleave', (e) => {
+                e.preventDefault();
+                uploadArea.style.opacity = '1';
+            });
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.style.opacity = '1';
+                const files = e.dataTransfer.files;
+                if (files && files.length > 0) {
+                    fileInput.files = files;
+                    analyzeImage();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoOS 95 - Welcome</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'VT323', monospace;
+            background: linear-gradient(135deg, #d4a574 0%, #c89666 100%);
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .container {
+            max-width: 90vw;
+            max-height: 90vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Hero Window */
+        .hero-window {
+            width: 100%;
+            max-width: 800px;
+            background: #f5deb3;
+            border: 4px solid #2d2d2d;
+            border-radius: 8px;
+            box-shadow:
+                inset -3px -3px 0 rgba(0,0,0,0.3),
+                inset 3px 3px 0 rgba(255,255,255,0.8),
+                10px 10px 30px rgba(0,0,0,0.4);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .window-header {
+            background: linear-gradient(180deg, #ff8c42 0%, #ff6b1a 100%);
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #2d2d2d;
+        }
+
+        .window-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .window-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .control-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            border: 3px solid #2d2d2d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow:
+                inset 1px 1px 2px rgba(255,255,255,0.5),
+                2px 2px 4px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .control-btn:active {
+            transform: scale(0.95);
+        }
+
+        .minimize-btn {
+            background: linear-gradient(135deg, #ffd60a, #ffaa00);
+        }
+
+        .maximize-btn {
+            background: linear-gradient(135deg, #00d9ff, #0099cc);
+        }
+
+        .close-btn {
+            background: linear-gradient(135deg, #ff6b9d, #ff1a75);
+            color: white;
+        }
+
+        .window-content {
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        /* @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        } */
+
+        h1 {
+            font-size: 52px;
+            color: #2d2d2d;
+            margin-bottom: 16px;
+            text-shadow: 3px 3px 0 rgba(255,255,255,0.5);
+        }
+
+        .subtitle {
+            font-size: 26px;
+            color: #555;
+            margin-bottom: 35px;
+        }
+
+        .cta-button {
+            background: linear-gradient(180deg, #ff6b9d 0%, #d04a7c 100%);
+            color: white;
+            font-family: 'VT323', monospace;
+            font-size: 28px;
+            font-weight: bold;
+            padding: 16px 48px;
+            border: 4px solid #2d2d2d;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow:
+                inset -2px -2px 0 rgba(0,0,0,0.3),
+                inset 2px 2px 0 rgba(255,255,255,0.5),
+                6px 6px 0 rgba(0,0,0,0.3);
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-4px);
+            box-shadow:
+                inset -2px -2px 0 rgba(0,0,0,0.3),
+                inset 2px 2px 0 rgba(255,255,255,0.5),
+                8px 10px 0 rgba(0,0,0,0.3),
+                0 0 30px rgba(255,107,157,0.5);
+        }
+
+        .cta-button:active {
+            transform: translateY(2px);
+            box-shadow:
+                inset 2px 2px 4px rgba(0,0,0,0.4);
+        }
+
+        @media (max-width: 768px) {
+            .window-content {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            .subtitle {
+                font-size: 18px;
+            }
+        }
+
+        /* MetaMask Dialog */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-window {
+            background: #f5deb3;
+            border: 4px solid #2d2d2d;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow:
+                inset -3px -3px 0 rgba(0,0,0,0.3),
+                inset 3px 3px 0 rgba(255,255,255,0.8),
+                10px 10px 30px rgba(0,0,0,0.4);
+            animation: modalSlide 0.3s ease-out;
+        }
+
+        @keyframes modalSlide {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-header {
+            background: linear-gradient(180deg, #9d4edd 0%, #7209b7 100%);
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid #2d2d2d;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-content {
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .modal-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+
+        .modal-text {
+            font-size: 24px;
+            color: #2d2d2d;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .modal-btn {
+            background: linear-gradient(180deg, #00d9ff 0%, #0099cc 100%);
+            color: white;
+            font-family: 'VT323', monospace;
+            font-size: 22px;
+            font-weight: bold;
+            padding: 12px 32px;
+            border: 4px solid #2d2d2d;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow:
+                inset -2px -2px 0 rgba(0,0,0,0.3),
+                inset 2px 2px 0 rgba(255,255,255,0.5),
+                4px 4px 0 rgba(0,0,0,0.3);
+            transition: all 0.2s;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                inset -2px -2px 0 rgba(0,0,0,0.3),
+                inset 2px 2px 0 rgba(255,255,255,0.5),
+                6px 6px 0 rgba(0,0,0,0.3);
+        }
+
+        .modal-btn.cancel {
+            background: linear-gradient(180deg, #ff6b9d 0%, #d04a7c 100%);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Hero Window -->
+    <div class="hero-window">
+        <div class="window-header">
+            <div class="window-title">
+                
+                CRYPTO`84
+            </div>
+            <div class="window-controls">
+                <div class="control-btn minimize-btn">_</div>
+                <div class="control-btn maximize-btn">□</div>
+                <div class="control-btn close-btn">×</div>
+            </div>
+        </div>
+        <div class="window-content">
+            <div class="logo">🖥️</div>
+            <h1>WELCOME TO CRYPTO`84</h1>
+            <p class="subtitle">Retro Style • Modern Tech • Pure Nostalgia</p>
+            <a href="#" class="cta-button" onclick="openMetaMaskDialog(); return false;">
+                ENTER SYSTEM
+            </a>
+        </div>
+    </div>
+
+</div>
+
+<!-- MetaMask Login Dialog -->
+<div class="modal" id="metamaskModal">
+    <div class="modal-window">
+        <div class="modal-header">
+            <div class="modal-title">
+                🦊 CONNECT WALLET
+            </div>
+            <div class="window-controls">
+                <div class="control-btn close-btn" onclick="closeMetaMaskDialog()">×</div>
+            </div>
+        </div>
+        <div class="modal-content">
+            <div class="modal-icon">🔐</div>
+            <p class="modal-text">
+                Please connect your MetaMask wallet<br>
+                to access CRYPTO'84 System
+            </p>
+            <div class="modal-buttons">
+                <button class="modal-btn" onclick="connectMetaMask()">
+                    🦊 CONNECT METAMASK
+                </button>
+                <button class="modal-btn cancel" onclick="closeMetaMaskDialog()">
+                    CANCEL
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openMetaMaskDialog() {
+        document.getElementById('metamaskModal').classList.add('active');
+    }
+
+    function closeMetaMaskDialog() {
+        document.getElementById('metamaskModal').classList.remove('active');
+    }
+
+    async function connectMetaMask() {
+        if (typeof window.ethereum !== 'undefined') {
+            try {
+                // Request account access
+                const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                const account = accounts[0];
+                const shortAddress = account.substring(0, 6) + '...' + account.substring(account.length - 4);
+                
+                // Store wallet address
+                localStorage.setItem('walletAddress', shortAddress);
+                
+                // Success - show connected account
+                alert('✅ Connected!\n\nWallet Address:\n' + shortAddress + '\n\nLaunching CRYPTO\'84...');
+                
+                closeMetaMaskDialog();
+                
+                // Redirect to dashboard
+                window.location.href = 'dashboard.html?wallet=' + encodeURIComponent(shortAddress);
+                
+            } catch (error) {
+                alert('❌ Connection failed:\n' + error.message);
+            }
+        } else {
+            alert('🦊 MetaMask not detected!\n\nPlease install MetaMask extension to continue.');
+            window.open('https://metamask.io/download/', '_blank');
+        }
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('metamaskModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeMetaMaskDialog();
+        }
+    });
+</script>
+
+</body>
+</html>

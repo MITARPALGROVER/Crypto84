@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRYPTO'84 - Desktop</title>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'VT323', monospace;
+            background: linear-gradient(135deg, #c8a882 0%, #b89968 100%);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+        }
+
+        /* CRT Scanline Effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.05) 0px,
+                rgba(0, 0, 0, 0.05) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.4;
+        }
+
+        /* Retro noise texture */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIj48ZmlsdGVyIGlkPSJhIj48ZmVUdXJidWxlbmNlIGJhc2VGcmVxdWVuY3k9Ii43NSIgc3RpdGNoVGlsZXM9InN0aXRjaCIgdHlwZT0iZnJhY3RhbE5vaXNlIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxwYXRoIGQ9Ik0wIDBoMzAwdjMwMEgweiIgZmlsdGVyPSJ1cmwoI2EpIiBvcGFjaXR5PSIuMDUiLz48L3N2Zz4=');
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* User Greeting */
+        .user-greeting {
+            position: fixed;
+            top: 15px;
+            left: 20px;
+            font-size: 22px;
+            color: #000;
+            background: #fff;
+            padding: 12px 20px;
+            border: 5px solid #333;
+            border-radius: 12px;
+            box-shadow: 
+                inset -2px -2px 0 rgba(0,0,0,0.1),
+                inset 2px 2px 0 rgba(255,255,255,0.8),
+                6px 6px 15px rgba(0,0,0,0.3);
+            z-index: 100;
+            animation: fadeInSlide 0.8s ease-out;
+            font-weight: bold;
+        }
+
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Left Sidebar with Cards */
+        .left-sidebar {
+            width: 900px;
+            padding: 50px 20px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            height: calc(100vh - 60px);
+            overflow-y: auto;
+            z-index: 2;
+        }
+
+        .left-sidebar::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .left-sidebar::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.1);
+            border-radius: 4px;
+        }
+
+        .left-sidebar::-webkit-scrollbar-thumb {
+            background: rgba(0,0,0,0.3);
+            border-radius: 4px;
+        }
+
+        /* Weather Card */
+        .weather-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: 5px solid #333;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow:
+                inset -3px -3px 0 rgba(0,0,0,0.2),
+                inset 3px 3px 0 rgba(255,255,255,0.2),
+                8px 8px 20px rgba(0,0,0,0.3);
+            color: white;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: cardFadeIn 0.6s ease-out forwards;
+            animation-delay: 0.1s;
+            transition: all 0.3s ease;
+        }
+
+        .weather-card:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow:
+                inset -3px -3px 0 rgba(0,0,0,0.2),
+                inset 3px 3px 0 rgba(255,255,255,0.2),
+                0 0 30px rgba(102, 126, 234, 0.6),
+                10px 10px 25px rgba(0,0,0,0.4);
+        }
+
+        @keyframes cardFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .weather-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.2) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .weather-header {
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.6), 0 0 10px rgba(255,255,255,0.3);
+            color: #fff;
+        }
+
+        .weather-main {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .weather-temp {
+            font-size: 72px;
+            font-weight: bold;
+            text-shadow: 3px 3px 8px rgba(0,0,0,0.7), 0 0 20px rgba(255,255,255,0.4);
+            color: #fff;
+        }
+
+        .weather-icon {
+            font-size: 80px;
+            filter: drop-shadow(4px 4px 8px rgba(0,0,0,0.6));
+        }
+
+        .weather-location {
+            font-size: 24px;
+            margin-bottom: 8px;
+            opacity: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            color: #fff;
+        }
+
+        .weather-condition {
+            font-size: 22px;
+            opacity: 1;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+            color: #fff;
+        }
+
+        .weather-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .weather-stat {
+            background: rgba(255,255,255,0.25);
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .weather-stat-label {
+            font-size: 17px;
+            opacity: 1;
+            margin-bottom: 4px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            color: #fff;
+        }
+
+        .weather-stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+            color: #fff;
+        }
+
+        /* Card Action Buttons */
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .action-btn {
+            background: rgba(255,255,255,0.2);
+            border: 2px solid rgba(255,255,255,0.4);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-family: 'VT323', monospace;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+            backdrop-filter: blur(5px);
+        }
+
+        .action-btn:hover {
+            background: rgba(255,255,255,0.35);
+            border-color: rgba(255,255,255,0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .action-btn:active {
+            transform: translateY(0);
+        }
+
+        /* NFT Gallery Card */
+        .nft-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            border: 5px solid #333;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow:
+                inset -3px -3px 0 rgba(0,0,0,0.2),
+                inset 3px 3px 0 rgba(255,255,255,0.2),
+                8px 8px 20px rgba(0,0,0,0.3);
+            color: white;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            opacity: 0;
+            animation: cardFadeIn 0.6s ease-out forwards;
+            animation-delay: 0.2s;
+            transition: all 0.3s ease;
+        }
+
+        .nft-card:hover {
+            transform: translateY(-3px) scale(1.01);
+            box-shadow:
+                inset -3px -3px 0 rgba(0,0,0,0.2),
+                inset 3px 3px 0 rgba(255,255,255,0.2),
+                0 0 30px rgba(245, 87, 108, 0.6),
+                10px 10px 25px rgba(0,0,0,0.4);
+        }
+
+        .nft-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.2) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .nft-card-header {
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.6), 0 0 10px rgba(255,255,255,0.3);
+            color: #fff;
+        }
+
+        .nft-preview {
+            background: rgba(255,255,255,0.25);
+            border: 3px solid rgba(255,255,255,0.4);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .nft-preview-icon {
+            font-size: 90px;
+            margin-bottom: 10px;
+            filter: drop-shadow(4px 4px 8px rgba(0,0,0,0.6));
+        }
+
+        .nft-preview-text {
+            font-size: 22px;
+            opacity: 1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            color: #fff;
+        }
+
+        .nft-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .nft-stat {
+            background: rgba(255,255,255,0.25);
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid rgba(255,255,255,0.4);
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .nft-stat-value {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 4px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+            color: #fff;
+        }
+
+        .nft-stat-label {
+            font-size: 18px;
+            opacity: 1;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            color: #fff;
+        }
+
+        .nft-enter-btn {
+            width: 100%;
+            padding: 15px;
+            background: #fff;
+            color: #000;
+            border: 5px solid #333;
+            border-radius: 12px;
+            font-size: 26px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 
+                inset -2px -2px 0 rgba(0,0,0,0.2),
+                inset 2px 2px 0 rgba(255,255,255,0.8),
+                6px 6px 15px rgba(0,0,0,0.4);
+            transition: all 0.2s;
+            font-family: 'VT323', monospace;
+            text-shadow: 1px 1px 0px rgba(245, 87, 108, 0.3);
+        }
+
+        .nft-enter-btn:hover {
+            background: linear-gradient(135deg, #fff 0%, #ffe6ea 100%);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 
+                inset -2px -2px 0 rgba(0,0,0,0.2),
+                inset 2px 2px 0 rgba(255,255,255,0.8),
+                0 0 20px rgba(245, 87, 108, 0.5),
+                8px 8px 20px rgba(0,0,0,0.4);
+        }
+
+        /* Desktop Icons Grid */
+        .desktop {
+            flex: 1;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, 110px);
+            grid-auto-rows: 120px;
+            gap: 15px;
+            height: calc(100vh - 60px);
+            overflow: auto;
+            align-content: start;
+        }
+
+        .desktop-icon {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: transform 0.1s;
+            padding: 8px;
+            border-radius: 4px;
+        }
+
+        .desktop-icon:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .icon-box {
+            width: 80px;
+            height: 80px;
+            border: 5px solid #333;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 45px;
+            box-shadow:
+                inset -4px -4px 0 rgba(0,0,0,0.4),
+                inset 4px 4px 0 rgba(255,255,255,0.6),
+                8px 8px 20px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        .icon-box::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, transparent 100%);
+            pointer-events: none;
+        }
+
+        .icon-cyan { background: linear-gradient(135deg, #5ddbec 0%, #4ac3d4 100%); }
+        .icon-yellow { background: linear-gradient(135deg, #fdd670 0%, #f8c84d 100%); }
+        .icon-teal { background: linear-gradient(135deg, #6dcfc7 0%, #4fb8b0 100%); }
+        .icon-orange { background: linear-gradient(135deg, #f89968 0%, #f5824a 100%); }
+        .icon-purple { background: linear-gradient(135deg, #b77adb 0%, #9d5dc4 100%); }
+        .icon-pink { background: linear-gradient(135deg, #f589af 0%, #f06d9a 100%); }
+        .icon-green { background: linear-gradient(135deg, #7dd8b8 0%, #5fc9a7 100%); }
+        .icon-red { background: linear-gradient(135deg, #f589af 0%, #ef6894 100%); }
+
+        .icon-label {
+            font-size: 18px;
+            color: #1a1a1a;
+            font-weight: bold;
+            text-align: center;
+            text-shadow: 1px 1px 0 rgba(255,255,255,0.9);
+            background: rgba(255, 255, 255, 0.85);
+            padding: 5px 12px;
+            border-radius: 4px;
+            border: 2px solid #333;
+            box-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            min-width: 80px;
+        }
+
+        /* Terminal Window (Top Right) */
+        .terminal-window {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 500px;
+            height: 420px;
+            background: #000;
+            border: 6px solid #444;
+            border-radius: 10px;
+            box-shadow:
+                0 0 0 2px #222,
+                0 0 0 4px #666,
+                12px 12px 40px rgba(0,0,0,0.7);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .terminal-header {
+            background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%);
+            padding: 10px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #000;
+            cursor: move;
+            user-select: none;
+        }
+
+        .terminal-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #00ff00;
+            text-shadow: 0 0 15px #00ff00, 0 0 5px #00ff00;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .terminal-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .terminal-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 4px;
+            border: 3px solid #333;
+            cursor: pointer;
+            box-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .terminal-btn.close { background: #ffd60a; }
+        .terminal-btn.minimize { background: #5ddbec; }
+        .terminal-btn.maximize { background: #f589af; }
+
+        .terminal-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .terminal-content {
+            flex: 1;
+            padding: 18px;
+            overflow-y: auto;
+            background: #000;
+            font-size: 18px;
+            color: #00ff00;
+            text-shadow: 0 0 8px #00ff00;
+            line-height: 1.5;
+            font-family: 'VT323', monospace;
+        }
+
+        .terminal-content::-webkit-scrollbar {
+            width: 12px;
+            background: #1a1a1a;
+        }
+
+        .terminal-content::-webkit-scrollbar-thumb {
+            background: #00ff00;
+            border: 2px solid #1a1a1a;
+        }
+
+        .terminal-line {
+            margin-bottom: 6px;
+        }
+
+        .terminal-prompt {
+            color: #00ff00;
+            text-shadow: 0 0 10px #00ff00;
+        }
+
+        .terminal-cursor {
+            display: inline-block;
+            width: 12px;
+            height: 20px;
+            background: #00ff00;
+            animation: blink 1s step-end infinite;
+            box-shadow: 0 0 10px #00ff00;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Widgets Area (Right Side) */
+        .widgets-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 99;
+        }
+
+        .widget {
+            background: #f5e6d3;
+            border: 5px solid #444;
+            border-radius: 8px;
+            padding: 12px;
+            width: 280px;
+            box-shadow:
+                0 0 0 2px #222,
+                inset -3px -3px 0 rgba(0,0,0,0.15),
+                inset 3px 3px 0 rgba(255,255,255,0.6),
+                6px 6px 15px rgba(0,0,0,0.35);
+            opacity: 0;
+            animation: widgetSlideIn 0.5s ease-out forwards;
+        }
+
+        .widget:nth-child(1) { animation-delay: 0.3s; }
+        .widget:nth-child(2) { animation-delay: 0.4s; }
+        .widget:nth-child(3) { animation-delay: 0.5s; }
+
+        @keyframes widgetSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .widget-header {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 1px 1px 0 rgba(255,255,255,0.5);
+        }
+
+        .widget-content {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .crypto-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            margin-bottom: 6px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 3px solid #333;
+            border-radius: 6px;
+            box-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .crypto-price.updating {
+            animation: priceUpdate 0.5s ease;
+        }
+
+        @keyframes priceUpdate {
+            0% { 
+                transform: scale(1);
+                background: rgba(255, 255, 255, 0.7);
+            }
+            50% { 
+                transform: scale(1.05);
+                background: rgba(255, 255, 100, 0.5);
+                box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+            }
+            100% { 
+                transform: scale(1);
+                background: rgba(255, 255, 255, 0.7);
+            }
+        }
+
+        .price-up {
+            color: #06d6a0;
+            font-weight: bold;
+            text-shadow: 0 0 2px #06d6a0;
+            animation: pulse 0.5s ease;
+        }
+
+        .price-down {
+            color: #ef476f;
+            font-weight: bold;
+            text-shadow: 0 0 2px #ef476f;
+            animation: pulse 0.5s ease;
+        }
+
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1);
+            }
+            50% { 
+                transform: scale(1.1);
+            }
+        }
+
+        .clock-widget {
+            text-align: center;
+            font-size: 32px;
+            color: #1a1a1a;
+            font-weight: bold;
+            text-shadow: 2px 2px 0 rgba(255,255,255,0.5);
+        }
+
+        .date-widget {
+            text-align: center;
+            font-size: 16px;
+            color: #444;
+            margin-top: 6px;
+        }
+
+        /* Taskbar */
+        .taskbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background: linear-gradient(180deg, #555 0%, #2a2a2a 100%);
+            border-top: 5px solid #1a1a1a;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+            gap: 15px;
+            z-index: 1000;
+            box-shadow: 0 -8px 30px rgba(0,0,0,0.5);
+        }
+
+        .start-button {
+            background: linear-gradient(180deg, #ff8c42 0%, #e6752d 100%);
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            padding: 12px 24px;
+            border: 4px solid #333;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow:
+                inset -3px -3px 0 rgba(0,0,0,0.4),
+                inset 3px 3px 0 rgba(255,255,255,0.4),
+                4px 4px 8px rgba(0,0,0,0.5);
+            transition: all 0.15s;
+        }
+
+        .start-button:hover {
+            transform: translateY(-2px);
+            box-shadow:
+                inset -3px -3px 0 rgba(0,0,0,0.4),
+                inset 3px 3px 0 rgba(255,255,255,0.4),
+                6px 6px 12px rgba(0,0,0,0.5);
+        }
+
+        .start-button:active {
+            transform: translateY(1px);
+        }
+
+        .taskbar-items {
+            display: flex;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .taskbar-item {
+            background: linear-gradient(180deg, #666 0%, #4a4a4a 100%);
+            padding: 10px 20px;
+            border: 3px solid #333;
+            border-radius: 6px;
+            font-size: 20px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 3px 3px 6px rgba(0,0,0,0.4);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            transition: all 0.15s;
+        }
+
+        .taskbar-item:hover {
+            background: linear-gradient(180deg, #777 0%, #5a5a5a 100%);
+            transform: translateY(-2px);
+            box-shadow: 4px 4px 8px rgba(0,0,0,0.5);
+        }
+
+        .taskbar-item:active {
+            transform: translateY(0);
+        }
+
+        .taskbar-time {
+            background: linear-gradient(180deg, #2a2a2a 0%, #1a1a1a 100%);
+            padding: 10px 20px;
+            border: 3px solid #333;
+            border-radius: 6px;
+            font-size: 22px;
+            color: #fff;
+            font-weight: bold;
+            box-shadow: inset 2px 2px 4px rgba(0,0,0,0.5);
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+        }
+
+        /* Loading Animation */
+        .loading-bar {
+            width: 100%;
+            height: 24px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 3px solid #333;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 12px;
+            box-shadow: inset 2px 2px 4px rgba(0,0,0,0.4);
+        }
+
+        .loading-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #00d9ff 0%, #00a8cc 50%, #00d9ff 100%);
+            width: 0%;
+            animation: loading 2s ease-in-out forwards, shimmer 2s infinite;
+            box-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+        }
+
+        @keyframes loading {
+            to { width: 100%; }
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Start Menu */
+        .start-menu {
+            position: fixed;
+            bottom: 80px;
+            left: 20px;
+            width: 350px;
+            background: #f5e6d3;
+            border: 5px solid #444;
+            border-radius: 10px;
+            box-shadow:
+                0 0 0 2px #222,
+                inset -3px -3px 0 rgba(0,0,0,0.15),
+                inset 3px 3px 0 rgba(255,255,255,0.6),
+                10px 10px 30px rgba(0,0,0,0.5);
+            display: none;
+            z-index: 1001;
+            animation: menuSlideUp 0.2s ease-out;
+        }
+
+        .start-menu.show {
+            display: block;
+        }
+
+        @keyframes menuSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .start-menu-header {
+            background: linear-gradient(180deg, #ff8c42 0%, #e6752d 100%);
+            padding: 15px;
+            border-bottom: 3px solid #333;
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .start-menu-items {
+            padding: 10px;
+        }
+
+        .start-menu-item {
+            padding: 12px 15px;
+            margin: 5px 0;
+            background: rgba(255,255,255,0.5);
+            border: 3px solid #333;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 18px;
+            color: #1a1a1a;
+        }
+
+        .start-menu-item:hover {
+            background: rgba(255,255,255,0.9);
+            transform: translateX(5px);
+            box-shadow: 3px 3px 6px rgba(0,0,0,0.2);
+        }
+
+        .start-menu-item:active {
+            transform: translateX(3px);
+        }
+    </style>
+</head>
+<body>
+
+<!-- User Greeting -->
+<div class="user-greeting" id="userGreeting">
+    Good Morning!!
+</div>
+
+<!-- Left Sidebar with Two Beautiful Cards -->
+<div class="left-sidebar">
+    <!-- Weather Card -->
+    <div class="weather-card">
+        <div class="weather-header">
+            ⛅ WEATHER
+        </div>
+        <div class="weather-main">
+            <div class="weather-temp">24°</div>
+            <div class="weather-icon">☀️</div>
+        </div>
+        <div class="weather-location">San Francisco, CA</div>
+        <div class="weather-condition">Partly Cloudy</div>
+        <div class="weather-details">
+            <div class="weather-stat">
+                <div class="weather-stat-label">💧 Humidity</div>
+                <div class="weather-stat-value">65%</div>
+            </div>
+            <div class="weather-stat">
+                <div class="weather-stat-label">💨 Wind</div>
+                <div class="weather-stat-value">12 km/h</div>
+            </div>
+        </div>
+        <div class="card-actions">
+            <button class="action-btn" onclick="alert('🌍 Location change coming soon!')">📍 Change Location</button>
+            <button class="action-btn" onclick="alert('📅 7-day forecast coming soon!')">📊 Forecast</button>
+        </div>
+    </div>
+
+    <!-- NFT Gallery Card -->
+    <div class="nft-card" onclick="window.location.href='nft-gallery.html'">
+        <div class="nft-card-header">
+            🖼️ NFT GALLERY
+        </div>
+        <div class="nft-preview">
+            <div class="nft-preview-icon">🎨</div>
+            <div class="nft-preview-text">Retro NFT Marketplace</div>
+        </div>
+        <div class="nft-stats">
+            <div class="nft-stat">
+                <div class="nft-stat-value" id="totalNFTs">0</div>
+                <div class="nft-stat-label">Total NFTs</div>
+            </div>
+            <div class="nft-stat">
+                <div class="nft-stat-value" id="forSaleNFTs">0</div>
+                <div class="nft-stat-label">For Sale</div>
+            </div>
+        </div>
+        <button class="nft-enter-btn">🚀 ENTER GALLERY</button>
+        <div class="card-actions" style="margin-top: 15px;">
+            <button class="action-btn" onclick="event.stopPropagation(); window.location.href='nft-gallery.html'">🎨 Create NFT</button>
+            <button class="action-btn" onclick="event.stopPropagation(); window.location.href='nft-gallery.html'">🛍️ Marketplace</button>
+        </div>
+    </div>
+</div>
+
+<!-- Desktop Area (Right Side) - Keep Everything As Is -->
+<div class="desktop">
+    <!-- Desktop is now empty - all content is in left sidebar and right widgets -->
+
+
+<!-- Widgets (Right Side) - Keep As Is -->
+<div class="widgets-container">
+    <!-- Clock Widget -->
+    <div class="widget">
+        <div class="widget-header">🕐 SYSTEM TIME</div>
+        <div class="clock-widget" id="clock">00:00:00</div>
+        <div class="date-widget" id="date">Loading...</div>
+    </div>
+
+    <!-- Crypto Prices Widget -->
+    <div class="widget">
+        <div class="widget-header">
+            💰 CRYPTO PRICES
+            <button class="action-btn" style="margin-left: auto; padding: 4px 10px; font-size: 16px;" onclick="refreshPrices()">🔄</button>
+        </div>
+        <div class="widget-content" id="cryptoPrices">
+            <div class="crypto-price">
+                <span>BTC</span>
+                <span class="price-up">↑ $42,150</span>
+            </div>
+            <div class="crypto-price">
+                <span>ETH</span>
+                <span class="price-up">↑ $2,245</span>
+            </div>
+            <div class="crypto-price">
+                <span>SOL</span>
+                <span class="price-down">↓ $98.50</span>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 8px; font-size: 14px; opacity: 0.7;">Auto-refresh: <span id="refreshTimer">5</span>s</div>
+    </div>
+
+    <!-- Network Status Widget -->
+    <div class="widget">
+        <div class="widget-header" style="cursor: help;" title="Gas price affects transaction speed">📡 NETWORK STATUS</div>
+        <div class="widget-content">
+            <div style="margin-bottom: 8px;">
+                <strong>Status:</strong> <span style="color: #06d6a0;">● Connected</span>
+            </div>
+            <div style="margin-bottom: 8px;">
+                <strong>Gas Price:</strong> <span id="gasPrice">25</span> Gwei
+                <span style="font-size: 14px; opacity: 0.7;" title="Lower is cheaper, higher is faster">ⓘ</span>
+            </div>
+            <div style="margin-bottom: 8px;">
+                <strong>Block:</strong> #<span id="blockNumber">18,942,156</span>
+            </div>
+            <button class="action-btn" style="width: 100%; margin-top: 8px;" onclick="alert('⚡ Speed Test:\n\nLatency: 45ms\nDownload: 100 Mbps\nUpload: 50 Mbps\n\n✅ Excellent connection!')">⚡ Run Speed Test</button>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- Taskbar -->
+<div class="taskbar">
+    <div class="start-button" onclick="toggleStartMenu()">◆ START</div>
+    <div class="taskbar-items">
+        <div class="taskbar-item" onclick="navigateToGallery(event)">💾 Wallet</div>
+        <div class="taskbar-item" onclick="navigateToGallery(event)">◆ Terminal</div>
+    </div>
+    <div class="taskbar-time" id="taskbarTime">00:00</div>
+</div>
+
+<!-- Start Menu -->
+<div class="start-menu" id="startMenu">
+    <div class="start-menu-header">🚀 CRYPTO'84 MENU</div>
+    <div class="start-menu-items">
+        <div class="start-menu-item" onclick="navigateToGallery(event)">
+            <span>🖼️</span>
+            <span>NFT Gallery</span>
+        </div>
+        <div class="start-menu-item" onclick="navigateToGallery(event)">
+            <span>💾</span>
+            <span>Wallet</span>
+        </div>
+        <div class="start-menu-item" onclick="navigateToGallery(event)">
+            <span>🛍️</span>
+            <span>Marketplace</span>
+        </div>
+        <div class="start-menu-item" onclick="window.location.reload()">
+            <span>🏠</span>
+            <span>Dashboard</span>
+        </div>
+        <div class="start-menu-item" onclick="toggleStartMenu()">
+            <span>❌</span>
+            <span>Close</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Navigate to gallery
+    function navigateToGallery(event) {
+        event.stopPropagation();
+        window.location.href = 'nft-gallery.html';
+    }
+
+    // Toggle Start Menu
+    function toggleStartMenu() {
+        const menu = document.getElementById('startMenu');
+        menu.classList.toggle('show');
+    }
+
+    // Close start menu when clicking outside
+    document.addEventListener('click', function(event) {
+        const menu = document.getElementById('startMenu');
+        const startButton = document.querySelector('.start-button');
+        
+        if (menu && startButton) {
+            if (!menu.contains(event.target) && !startButton.contains(event.target)) {
+                menu.classList.remove('show');
+            }
+        }
+    });
+
+    // Play retro startup sound
+    function playStartupSound() {
+        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        const oscillator = audioContext.createOscillator();
+        const gainNode = audioContext.createGain();
+        
+        oscillator.connect(gainNode);
+        gainNode.connect(audioContext.destination);
+        
+        oscillator.frequency.value = 800;
+        gainNode.gain.value = 0.1;
+        
+        oscillator.start();
+        
+        setTimeout(() => {
+            oscillator.frequency.value = 1200;
+        }, 100);
+        
+        setTimeout(() => {
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+            oscillator.stop(audioContext.currentTime + 0.3);
+        }, 200);
+    }
+
+    // Play subtle tick sound for price updates
+    function playTickSound() {
+        try {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.value = 1000;
+            gainNode.gain.value = 0.05;
+            
+            oscillator.start();
+            oscillator.stop(audioContext.currentTime + 0.05);
+        } catch (e) {
+            // Silently fail if audio not supported
+        }
+    }
+
+    // Update greeting based on time of day
+    function updateGreeting() {
+        const hour = new Date().getHours();
+        const greetingElement = document.getElementById('userGreeting');
+        
+        let greeting = '';
+        let emoji = '';
+        
+        if (hour < 12) {
+            greeting = 'Good Morning';
+            emoji = '🌞';
+        } else if (hour < 18) {
+            greeting = 'Good Afternoon';
+            emoji = '☀️';
+        } else {
+            greeting = 'Good Evening';
+            emoji = '🌙';
+        }
+        
+        greetingElement.textContent = `${greeting} !!`;
+    }
+
+    // Auto-refresh crypto prices
+    let refreshInterval = 5;
+    let refreshTimer;
+    
+    function refreshPrices() {
+        // Play subtle tick sound (comment out if annoying)
+        // playTickSound();
+        
+        const prices = [
+            { symbol: 'BTC', price: (40000 + Math.random() * 5000).toFixed(0), up: Math.random() > 0.5 },
+            { symbol: 'ETH', price: (2000 + Math.random() * 500).toFixed(0), up: Math.random() > 0.5 },
+            { symbol: 'SOL', price: (80 + Math.random() * 40).toFixed(2), up: Math.random() > 0.5 }
+        ];
+        
+        const container = document.getElementById('cryptoPrices');
+        container.innerHTML = prices.map(p => `
+            <div class="crypto-price updating">
+                <span>${p.symbol}</span>
+                <span class="${p.up ? 'price-up' : 'price-down'}">${p.up ? '↑' : '↓'} $${p.price.toLocaleString()}</span>
+            </div>
+        `).join('');
+        
+        // Remove animation class after animation completes
+        setTimeout(() => {
+            document.querySelectorAll('.crypto-price').forEach(el => {
+                el.classList.remove('updating');
+            });
+        }, 500);
+        
+        // Update gas price and block number with animation
+        const gasPriceEl = document.getElementById('gasPrice');
+        const oldGasPrice = gasPriceEl.textContent;
+        const newGasPrice = (20 + Math.floor(Math.random() * 30));
+        
+        gasPriceEl.style.transition = 'all 0.3s';
+        gasPriceEl.style.transform = 'scale(1.2)';
+        gasPriceEl.style.color = '#06d6a0';
+        gasPriceEl.textContent = newGasPrice;
+        
+        setTimeout(() => {
+            gasPriceEl.style.transform = 'scale(1)';
+            gasPriceEl.style.color = '';
+        }, 300);
+        
+        const currentBlock = parseInt(document.getElementById('blockNumber').textContent.replace(/,/g, ''));
+        document.getElementById('blockNumber').textContent = (currentBlock + 1).toLocaleString();
+        
+        // Reset timer
+        clearInterval(refreshTimer);
+        refreshInterval = 5;
+        startRefreshTimer();
+    }
+    
+    function startRefreshTimer() {
+        const timerElement = document.getElementById('refreshTimer');
+        refreshTimer = setInterval(() => {
+            refreshInterval--;
+            timerElement.textContent = refreshInterval;
+            
+            if (refreshInterval <= 0) {
+                refreshPrices();
+            }
+        }, 1000);
+    }
+
+    // Update clock
+    function updateClock() {
+        const now = new Date();
+        const hours = String(now.getHours()).padStart(2, '0');
+        const minutes = String(now.getMinutes()).padStart(2, '0');
+        const seconds = String(now.getSeconds()).padStart(2, '0');
+        
+        const clockElement = document.getElementById('clock');
+        const taskbarTimeElement = document.getElementById('taskbarTime');
+        const dateElement = document.getElementById('date');
+        
+        if (clockElement) {
+            clockElement.textContent = `${hours}:${minutes}:${seconds}`;
+        }
+        
+        if (taskbarTimeElement) {
+            taskbarTimeElement.textContent = `${hours}:${minutes}`;
+        }
+        
+        if (dateElement) {
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            dateElement.textContent = now.toLocaleDateString('en-US', options);
+        }
+    }
+
+    // Initialize on load
+    window.addEventListener('load', () => {
+        // Play startup sound (comment out if annoying)
+        // playStartupSound();
+        
+        updateGreeting();
+        updateClock();
+        startRefreshTimer();
+        
+        setInterval(updateClock, 1000);
+    });
+</script>
+
+</body>
+</html>
